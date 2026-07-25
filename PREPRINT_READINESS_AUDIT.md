@@ -93,11 +93,11 @@ This is a genuine numerical contradiction:
 
 Additionally, Section 2.1 (p. 3, lines 106--108) states: "Four of six canonical breast-cancer drivers (ESR1, FOXA1, GATA3, MKI67) were recovered at FDR significance using the default single-resolution configuration." This agrees with Table 2's 4/6 but contradicts Section 2.3's 5/6.
 
-**Required action:** AUTHOR VERIFICATION REQUIRED.
-1. Re-run the union computation for DINOv2 ViT-B/14 to determine the correct driver count.
-2. If 4/6 is correct: fix Section 2.3 line 144--145 (change "five" to "four" and remove CDH1 from the list).
-3. If 5/6 is correct: fix Table 2 and Section 2.1.
-4. Verify CDH1's status in each individual mode (monotonic, correlation-ranked, chart DE) for DINOv2 ViT-B/14.
+**Required action:** ~~AUTHOR VERIFICATION REQUIRED.~~ **RESOLVED (2026-07-24).**
+
+Verified from `backbone_comparison_fdr.json`: DINOv2 ViT-B/14 recovers **4/6 drivers** (ESR1, FOXA1, GATA3, MKI67). CDH1 is absent from all four FDR gene lists. **Table 2 is correct; Section 2.3 must be fixed.**
+
+Fix Section 2.3 line 144--145: change "five" to "four" and remove CDH1 from the parenthetical list. See `NUMERICAL_CORRECTIONS.md` for the exact replacement text.
 
 ---
 
@@ -121,10 +121,9 @@ Additionally, Section 2.1 (p. 3, lines 106--108) states: "Four of six canonical 
 
 **Problem:** The Supplementary Information section lists Tables S1--S6 and Figures S1--S5 but does NOT list any "Supplementary Note." The cross-reference is dangling.
 
-**Required action:** Either:
-1. Add the Supplementary Note to the SI listing and ensure the corresponding content exists in the supplement, OR
-2. If the synthetic-manifold validation content is already covered in an existing supplementary item, update the cross-reference to point to the correct item (e.g., "Supplementary Figure S3" or "Supplementary Table S4"), OR
-3. If the content was never written, either write it and add it, or remove the cross-reference from the Discussion.
+**Required action:** ~~Either write the content or remove the cross-reference.~~ **RESOLVED (2026-07-24).**
+
+The Supplementary Note has been written based on the curvature validation results in `P09/05_results/curvature_validation.json`. See `results/supplementary/SUPPLEMENTARY_NOTE_curvature_validation.md`. Key findings: the estimator correctly discriminates curvature sign (positive/negative/zero) but has limited quantitative accuracy and is scale-invariant by construction. Add this to the SI listing and include it in the supplementary PDF.
 
 ---
 
@@ -144,10 +143,15 @@ Tables 6 and 8 report the same CI bounds [0.638, 0.820] but different point esti
 
 The abstract (line 34--35) reports 0.734, matching Table 6.
 
-**Required action:** AUTHOR VERIFICATION REQUIRED.
-1. Confirm whether Tables 6, 7, and 8 report the same model or different specifications.
-2. If the same model: reconcile to a single C-index value and update all three tables.
-3. If different models: add clarifying language to each table caption explaining the difference (e.g., "bootstrap median C-index" vs. "point-estimate C-index").
+**Required action:** ~~AUTHOR VERIFICATION REQUIRED.~~ **RESOLVED (2026-07-24).**
+
+Verified from `bootstrap_survival.json` and `atlas_risk_score.json`:
+- Table 6 reports the **bootstrap median** C-index (0.7338, rounded to 0.734)
+- Table 8 reports the **point-estimate** C-index (0.7243, rounded to 0.724)
+- Both share the same bootstrap CI [0.638, 0.820]
+- Table 7 reports a point estimate from a separate fitting procedure (0.726)
+
+These are different summary statistics of the same model, not a data error. Add clarifying language to each table caption. See `NUMERICAL_CORRECTIONS.md` for exact wording.
 
 ---
 
@@ -298,7 +302,7 @@ The **Section 2.3 / Table 2 discrepancy** for DINOv2 ViT-B/14 is the most conseq
 6. Table 2 reports Drivers = 4/6.
 7. Therefore either (a) the text is wrong about 5/6, or (b) Table 2 is wrong about 4/6.
 
-**Resolution requires re-running the analysis pipeline for DINOv2 ViT-B/14.**
+**RESOLVED (2026-07-24):** Verified from `backbone_comparison_fdr.json` — Table 2 is correct (4/6). Section 2.3 must be corrected.
 
 ---
 
@@ -639,15 +643,15 @@ AUDEC 1.2x random baseline
 | BLOCKER-2 | Placeholder author contributions | Paste R-4 |
 | BLOCKER-3 | "Upon publication" availability | Paste R-5, R-6 (Option A or B) |
 | BLOCKER-4 | Null-model naming mismatch (Figure 5 vs text) | Paste R-11 and regenerate Figure 5 |
-| BLOCKER-5 | Driver count 4/6 vs 5/6 (Table 2 vs Section 2.3) | **Re-run analysis**, then fix text or table |
+| BLOCKER-5 | Driver count 4/6 vs 5/6 (Table 2 vs Section 2.3) | **RESOLVED**: Table 2 correct (4/6); fix Section 2.3 text |
 | BLOCKER-6 | "Supplementary Table 10" should be "Table 10" | Paste R-7 |
-| BLOCKER-7 | Missing Supplementary Note from SI listing | Paste R-10 |
+| BLOCKER-7 | Missing Supplementary Note from SI listing | **RESOLVED**: Supplementary Note written; paste R-10 to update SI listing |
 
 ### Strongly Recommended Before Upload (4 Major)
 
 | ID | Issue | Action |
 |---|---|---|
-| MAJOR-1 | C-index 0.734 / 0.726 / 0.724 across three tables | **Re-check computation**, reconcile |
+| MAJOR-1 | C-index 0.734 / 0.726 / 0.724 across three tables | **RESOLVED**: bootstrap median vs point estimate; add caption clarification |
 | MAJOR-2 | "We release" present tense for unreleased code | Paste R-8 (if code not yet deposited) |
 | MAJOR-3 | Wang et al. 2024b possibly uncited | Verify citation or remove reference |
 | MAJOR-4 | Backbone list in dimensionality analysis | Clarify or correct line 713 |
@@ -792,11 +796,11 @@ cnptp@missouri.edu
 |---|---|---|---|---|
 | **1** | Resolve authorship: replace "Author List" with real name and affiliation | — | 5 min | Apply R-1 |
 | **2** | Finalise CRediT contributions: replace placeholder | Step 1 | 5 min | Apply R-4 |
-| **3** | Resolve BLOCKER-5: re-run driver-count analysis for DINOv2 ViT-B/14 to determine correct 4/6 or 5/6 | — | 1--2 hrs | AUTHOR INPUT REQUIRED |
-| **4** | Resolve MAJOR-1: reconcile C-index values across Tables 6, 7, 8 | — | 30 min | AUTHOR INPUT REQUIRED |
+| **3** | ~~Resolve BLOCKER-5~~ **DONE**: fix Section 2.3 text from "five" to "four", remove CDH1 | — | 5 min | Apply correction from NUMERICAL_CORRECTIONS.md |
+| **4** | ~~Resolve MAJOR-1~~ **DONE**: add clarifying caption text to Tables 6, 7, 8 | — | 10 min | Apply corrections from NUMERICAL_CORRECTIONS.md |
 | **5** | Harmonise null-model names: update Figure 5 labels and caption | — | 30 min | Apply R-11, regenerate figure |
 | **6** | Fix "Supplementary Table 10" → "Table 10" (BLOCKER-6) | — | 5 min | Apply R-7 |
-| **7** | Resolve Supplementary Note (BLOCKER-7): add to SI listing or write content | — | 30 min--2 hrs | AUTHOR INPUT REQUIRED |
+| **7** | ~~Resolve Supplementary Note (BLOCKER-7)~~ **DONE**: content written in `results/supplementary/SUPPLEMENTARY_NOTE_curvature_validation.md` | — | 10 min | Include in supplementary PDF, update SI listing |
 | **8** | Fix all MODERATE issues: p-value rounding, CDH1 qualifier, driver-count phrasing, cross-references | Steps 3--7 | 30 min | Apply R-2, R-3, R-9, R-12 |
 | **9** | Verify Wang et al. 2024b citation (MAJOR-3) | — | 10 min | AUTHOR INPUT REQUIRED |
 | **10** | Clarify backbone list in dimensionality analysis (MAJOR-4) | — | 10 min | AUTHOR INPUT REQUIRED |
@@ -820,11 +824,11 @@ cnptp@missouri.edu
 
 | Phase | Steps | Est. Duration |
 |---|---|---|
-| Manuscript corrections (blockers + majors) | 1--10 | 1--2 days |
-| Supplementary completion | 14--15 | 1 day |
+| Manuscript corrections (blockers + majors) | 1--10 | **~1 day** (3 blockers + 1 major already resolved) |
+| Supplementary completion | 14--15 | Half day (Supplementary Note already written) |
 | Repository and data deposition | 16--18 | 1--2 days |
 | Final review and upload | 19--22 | Half day |
-| **Total to bioRxiv** | **1--22** | **3--5 working days** |
+| **Total to bioRxiv** | **1--22** | **2--3 working days** |
 
 ### Post-Submission Actions
 
