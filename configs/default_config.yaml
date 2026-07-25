@@ -1,0 +1,60 @@
+# Default atlas construction parameters
+# See Methods Section 4 of the manuscript for details
+
+atlas:
+  n_charts: 28                    # K: number of overlapping coordinate charts
+  k_graph: 8                     # k_nn: neighbourhood size for graph construction
+  k_metric: 20                   # k_m: neighbourhood for Riemannian metric estimation
+  overlap_margin: 0.2            # Overlap margin for chart radii (20%)
+
+tile_extraction:
+  tile_size: 224                  # Tile size in pixels
+  magnification: 20              # Target magnification (20x)
+  tissue_threshold: 0.85         # Intensity threshold for tissue detection
+  tissue_fraction: 0.70          # Minimum fraction of tissue pixels
+  max_tiles_per_slide: 200       # Maximum tiles per WSI
+
+backbone:
+  default: "dinov2_vitb14"       # Default backbone
+  available:
+    - dinov2_vits14              # 384-dim
+    - dinov2_vitb14              # 768-dim
+    - dinov2_vitl14              # 1024-dim
+    - phikon                     # 768-dim
+    - phikon_v2                  # 1024-dim
+    - uni                        # 1024-dim
+    - conch                      # 512-dim
+    - dinov2_hes_random          # 32-dim
+    - dinov2_hes_trained         # 32-dim
+
+gene_discovery:
+  fdr_threshold: 0.05            # BH FDR threshold
+  driver_genes:                  # Canonical breast-cancer drivers
+    - ESR1
+    - FOXA1
+    - GATA3
+    - CDH1
+    - MKI67
+    - ERBB2
+
+null_models:
+  n_permutations: 100            # Number of permutations per null
+  models:
+    - shuffled_linkage
+    - random_embeddings
+    - permuted_charts
+    - rewired_graph
+    - random_pathways
+
+multi_resolution:
+  scales:
+    cellular: 20                 # ~20x magnification
+    mesoscale: 10                # ~10x magnification
+    tissue: 5                    # ~5x magnification
+
+survival:
+  bootstrap_resamples: 1000
+  covariates:
+    - atlas_pc1
+    - age
+    - er_status

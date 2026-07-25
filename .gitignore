@@ -1,0 +1,49 @@
+# Data (too large for git)
+data/raw/
+data/embeddings/*.npy
+data/embeddings/*.pt
+data/embeddings/*.h5
+*.svs
+*.ndpi
+*.tif
+*.tiff
+
+# Results (large outputs)
+results/**/*.npy
+results/**/*.pkl
+results/**/*.h5
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
